@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Code Generator</title>
+  <style>
+    body{
+      font-family: Arial;
+      padding: 30px;
+      text-align: center;
+    }
+
+    textarea{
+      width: 80%;
+      height: 200px;
+      margin-top: 20px;
+    }
+
+    input{
+      width: 300px;
+      padding: 10px;
+    }
+
+    button{
+      padding: 10px 20px;
+      margin-left: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>AI Code Generator</h1>
+
+  <input type="text" id="topic" placeholder="Enter code topic">
+  
+  <button onclick="generateCode()">Generate</button>
+
+  <br>
+
+  <textarea id="output"></textarea>
+
+  <script>
+    function generateCode() {
+
+      let topic = document.getElementById("topic").value;
+
+      let code = "";
+
+      if(topic === "button"){
+        code = `<button>Click Me</button>`;
+      }
+      else if(topic === "heading"){
+        code = `<h1>Hello World</h1>`;
+      }
+      else if(topic === "image"){
+        code = `<img src="image.jpg" alt="image">`;
+      }
+      else{
+        code = "Code not found";
+      }
+
+      document.getElementById("output").value = code;
+    }
+  </script>
+
+</body>
+</html>
